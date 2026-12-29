@@ -1,0 +1,27 @@
+{
+  "note": "Loadable shelves. Enrolling one puts the shelf in the Library with its starting note; the owner's own documents go on it after.",
+  "shelves": [
+    {
+      "id": "college-curriculum",
+      "title": "The College Curriculum",
+      "note": "The College Curriculum, enrolled as a shelf. Its own texts are loaded onto it by the owner.",
+      "documents": [
+        {
+          "title": "The College Curriculum — shelf note",
+          "text": "This shelf is enrolled for the College Curriculum, and rides in the Library beside the owner's own shelves. The curriculum's texts are loaded onto this shelf as the owner adds them. Library Mode reads only what stands on the shelves, and where a shelf is bare it says so."
+        }
+      ]
+    },
+    {
+      "id": "terrys-math-curriculum",
+      "title": "Terry's Math Curriculum",
+      "note": "Terry's math curriculum, for when the owner wants a reckoner.",
+      "documents": [
+        {
+          "title": "Terry's Math Curriculum — shelf note",
+          "text": "This shelf is enrolled for Terry's math curriculum, for when the owner wants a reckoner. Its lessons are loaded onto this shelf as the owner adds them. Library Mode reads only what stands on the shelves, and where a shelf is bare it says so."
+        }
+      ]
+    }
+  ]
+}

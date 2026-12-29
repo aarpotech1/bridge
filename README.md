@@ -16,7 +16,7 @@ Each layer is a folder under `layers/`. Its `layer.json` is the layer's own card
 | 1 | `layers/1-core` | THE CORE — frozen at birth | sealed |
 | 2 | `layers/2-heart` | THE HEART — the ethical floor, as gates | standing |
 | 3 | `layers/3-ledger` | THE LEARNING LEDGER | standing |
-| 4 | `layers/4-library` | THE LIBRARY — the owner's shelves | standing |
+| 4 | `layers/4-library` | THE LIBRARY — the owner's shelves | built |
 | 5 | `layers/5-reasoner` | THE REASONER — the Grok-type layer | standing |
 | 6 | `layers/6-hands` | THE HANDS — the FluidMilk layer | standing |
 | 7 | `layers/7-face` | THE FACE — designable | standing |
@@ -40,10 +40,37 @@ node server.js        # http://localhost:8080  (PORT to change it)
 
 The ethical floor, the honest limit, the master ON/OFF switch, the referee's chair. Those are the foundation, not the furniture.
 
+## The Library (build order 2 — what stands now)
+
+Layer 4 is built. From the panel the owner loads documents onto shelves —
+picked from a file or pasted — lists them, and removes them or a whole
+shelf. The shelves are kept in the project's own folder, one JSON file per
+shelf: `layers/4-library/shelves/`.
+
+`layers/4-library/catalog.json` holds the loadable shelves: the College
+Curriculum and Terry's math curriculum. Enrolling one puts it in the Library
+with its starting note, ready for the curriculum's texts.
+
+**Library Mode** answers a question from the shelves alone, with no key —
+`layers/4-library/search.js` cuts each document into passages, weighs the
+question's words against them and shows the shelf, document and passage
+each part of the answer came from. When the shelves hold nothing on the
+question, it says so plainly and marks it UNPROVEN.
+
+Server routes: `GET /api/library` lists the shelves; `POST /api/library/shelves`
+makes one; `POST /api/library/enroll` enrolls from the catalog;
+`POST /api/library/shelves/<id>/documents` adds a document;
+`DELETE /api/library/shelves/<id>/documents/<docId>` and
+`DELETE /api/library/shelves/<id>` remove one.
+
+On a page with no server behind it (the published preview), shelves added
+in the panel live only in that browser; run `node server.js` at home to keep
+them in `layers/4-library/shelves/`.
+
 ## Build order
 
 1. ~~The shell: panel + server, seven layers as folders, DNA.txt / BIRTH-RECORD.txt / PLATE.txt at birth.~~ — drawn
-2. The Library
+2. ~~The Library~~ — built
 3. The Reasoner
 4. The Ledger
 5. The Gates

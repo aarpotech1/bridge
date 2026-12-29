@@ -3,6 +3,6 @@
   "id": "library",
   "title": "THE LIBRARY",
   "subtitle": "the owner's shelves",
-  "status": "standing",
-  "note": "Knowledge the owner loads, read without a key in Library Mode. The College Curriculum rides here when the owner enrolls it."
+  "status": "built",
+  "note": "Knowledge the owner loads, read without a key in Library Mode. Shelves stand in layers/4-library/shelves; the College Curriculum and Terry's math curriculum are loadable from the catalog."
 }

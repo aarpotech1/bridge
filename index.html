@@ -31,6 +31,57 @@
     </p>
   </section>
 
+  <section class="block" id="library" aria-labelledby="library-title">
+    <h2 id="library-title">The Library — the owner's shelves</h2>
+    <p class="lede" id="library-lede">
+      Documents stand on shelves in Roger's own home. Library Mode answers from
+      the shelves alone, with no key.
+    </p>
+
+    <div id="shelves" class="shelves"></div>
+
+    <form id="shelf-form" class="form">
+      <h3 class="form-title">New shelf</h3>
+      <input id="shelf-title" type="text" placeholder="Shelf title" required>
+      <input id="shelf-note" type="text" placeholder="What stands on it (optional)">
+      <button type="submit" class="btn">Add shelf</button>
+    </form>
+
+    <form id="doc-form" class="form">
+      <h3 class="form-title">Add a document</h3>
+      <select id="doc-shelf" required></select>
+      <input id="doc-title" type="text" placeholder="Document title">
+      <label class="file-label">
+        Load from a file
+        <input id="doc-file" type="file" accept=".txt,.md,.markdown,.json,.csv,.html,.htm,.js,.css,text/*">
+      </label>
+      <textarea id="doc-text" rows="6" placeholder="Or paste the text here" required></textarea>
+      <button type="submit" class="btn">Put it on the shelf</button>
+    </form>
+
+    <div class="inner">
+      <h3 class="form-title">The catalog</h3>
+      <p class="lede">
+        Loadable shelves. Enrolling puts the shelf in the Library with its
+        starting note; the owner's own documents go on it after.
+      </p>
+      <div id="catalog" class="catalog"></div>
+    </div>
+
+    <div class="inner ask">
+      <h3 class="form-title">Library Mode</h3>
+      <p class="lede">
+        Ask a question. Roger answers from the shelves alone — no key — and
+        shows the shelf and passage each answer came from.
+      </p>
+      <form id="ask-form" class="ask-row">
+        <input id="ask-input" type="text" placeholder="Ask the shelves…" required>
+        <button type="submit" class="btn">Ask the shelves</button>
+      </form>
+      <div id="library-answer" class="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="papers-title">
     <h2 id="papers-title">The papers</h2>
     <div class="tabs" id="tabs" role="tablist"></div>
@@ -38,6 +89,7 @@
   </section>
 
 </main>
+<script src="layers/4-library/search.js"></script>
 <script src="panel.js"></script>
 </body>
 </html>
