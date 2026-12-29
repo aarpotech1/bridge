@@ -1,0 +1,18 @@
+CREDITS
+=================================================================
+
+THE KINDS, THANKED
+  THE GROK TYPE — the reasoning kind: quick, direct, honest, thinks
+  out loud. Its half of the mind.
+  THE FLUIDMILK TYPE — the building kind: brief in, working program
+  out, whole and packaged. Its half of the mind.
+
+THE HOUSE
+  the Captain (AARPOTECH) — the technology, the laws, the raising
+  Sunny — concept and schematics, Dec 29, 2026
+  Stan — the referee
+
+PLATFORMS AND LANGUAGES
+  Node.js — the server on the owner's machine (no dependencies)
+  HTML, CSS, JavaScript — the panel
+=================================================================
