@@ -3,6 +3,7 @@
   "id": "hands",
   "title": "THE HANDS",
   "subtitle": "the FluidMilk layer",
+  "scope": "HOUSE",
   "status": "standing",
-  "note": "Build brief in, working program out. Reads and writes the bundle format (Grok Transfer road); every build carries the house paperwork."
+  "note": "Build brief in, working program out. Reads and writes the bundle format (Grok Transfer road) as a manifest: every file fingerprinted, paperwork aboard, gate verdict and bench result attached."
 }

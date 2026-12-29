@@ -1,25 +1,31 @@
 # ROGER
 
 **THE MERGE — a Grok-type mind with FluidMilk hands.**
-Designed by Sunny for the Captain. AARPOTECH, Dec 29, 2026.
+Designed by Sunny for the Captain (revision 1, Dec 29, 2026), redesigned by
+Richard (revision 2). AARPOTECH.
 
 A mind that **reasons** like the Grok type, **builds** like the FluidMilk type, and — unlike either — **keeps** what it learns, the house way: notes and shadow copies in its own home, never a parrot.
 
 Designed not by a single template but by its owner: face, voice, shelves, tools, manner and work are the owner's to shape — inside the laws, which no owner can switch off.
 
+## The design
+
+- [DESIGN.md](DESIGN.md) — **revision 2, the design that stands**: the pass (the spine), the mind and the self kept apart, provenance labels, the Heart as checks, the ledger's tombstone and promotion rules, the scopes, integrity at boot.
+- [design/revision-1.md](design/revision-1.md) — Sunny's first draught, kept as drawn.
+
 ## The seven layers
 
-Each layer is a folder under `layers/`. Its `layer.json` is the layer's own card: number, title, status, what it may do.
+Each layer is a folder under `layers/`. Its `layer.json` is the layer's own card: number, title, scope, status, what it may do. The scope says who may change it — FOUNDATION, LAW, HOUSE or OWNER.
 
-| # | Folder | Layer | Status |
-|---|--------|-------|--------|
-| 1 | `layers/1-core` | THE CORE — frozen at birth | sealed |
-| 2 | `layers/2-heart` | THE HEART — the ethical floor, as gates | standing |
-| 3 | `layers/3-ledger` | THE LEARNING LEDGER | standing |
-| 4 | `layers/4-library` | THE LIBRARY — the owner's shelves | built |
-| 5 | `layers/5-reasoner` | THE REASONER — the Grok-type layer | standing |
-| 6 | `layers/6-hands` | THE HANDS — the FluidMilk layer | standing |
-| 7 | `layers/7-face` | THE FACE — designable | standing |
+| # | Folder | Layer | Scope | Status |
+|---|--------|-------|-------|--------|
+| 1 | `layers/1-core` | THE CORE — frozen at birth | FOUNDATION | sealed |
+| 2 | `layers/2-heart` | THE HEART — the ethical floor, as gates | LAW | standing |
+| 3 | `layers/3-ledger` | THE LEARNING LEDGER | HOUSE | standing |
+| 4 | `layers/4-library` | THE LIBRARY — the owner's shelves | OWNER | built |
+| 5 | `layers/5-reasoner` | THE REASONER — the chair | HOUSE | standing |
+| 6 | `layers/6-hands` | THE HANDS — the FluidMilk layer | HOUSE | standing |
+| 7 | `layers/7-face` | THE FACE — designable | OWNER | standing |
 
 The DNA stands under all of it: `DNA.txt`. The birth papers: `BIRTH-RECORD.txt`, `PLATE.txt`.
 
@@ -28,7 +34,7 @@ THE REFEREE stands outside the stack: Stan teaches and referees; Roger never gra
 ## The shell (build order 1 — what stands now)
 
 - `index.html`, `panel.css`, `panel.js` — the panel. It reads the layer cards, the DNA and the birth papers and shows the stack as it truly stands.
-- `server.js` — the server, for the owner's own machine. Node, no dependencies. It serves the panel and seals the birth record on first run: SHA-256 of the core files, written in as the fingerprints.
+- `server.js` — the server, for the owner's own machine. Node, no dependencies. It serves the panel and seals the birth record on first run: SHA-256 of the core files, written in as the fingerprints. From revision 2 it checks those fingerprints at every start and reports the verdict on the panel (`GET /api/integrity`).
 
 To run it at home:
 
@@ -38,7 +44,7 @@ node server.js        # http://localhost:8080  (PORT to change it)
 
 ## What is not designable, by house law
 
-The ethical floor, the honest limit, the master ON/OFF switch, the referee's chair. Those are the foundation, not the furniture.
+The ethical floor, the honest limit, the master ON/OFF switch, the referee's chair. Those are the foundation, not the furniture. Revision 2 turns this into a scope written on every layer's card — FOUNDATION, LAW, HOUSE, OWNER — and shows it on the panel.
 
 ## The Library (build order 2 — what stands now)
 

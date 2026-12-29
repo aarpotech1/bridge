@@ -174,6 +174,80 @@ h2 {
   margin-left: 0.5rem;
 }
 
+/* revision 2: the scope is who may change the layer */
+
+.scope {
+  display: inline-block;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+  border: 1px solid var(--brass-dim);
+  color: var(--brass);
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+.scope-foundation, .scope-law { border-color: var(--brass); }
+
+/* the foundation */
+
+.integrity { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.integrity-verdict, .integrity-note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  border-left: 2px solid var(--brass-dim);
+  padding-left: 0.8rem;
+}
+
+.integrity-note { color: var(--muted); }
+
+.integrity-intact { border-left-color: var(--brass); }
+.integrity-altered { border-left-color: #d06a5a; color: #e3b1a8; }
+
+.integrity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.integrity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.66rem;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  background: var(--paper);
+  padding: 0.45rem 0.6rem;
+}
+
+.integrity-path { flex: 1 1 12rem; min-width: 0; word-break: break-all; color: var(--text); }
+
+.integrity-word { letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+.integrity-row.integrity-intact .integrity-word { color: var(--brass); }
+.integrity-row.integrity-altered .integrity-word,
+.integrity-row.integrity-missing .integrity-word { color: #d06a5a; }
+
+.integrity-hash { color: var(--muted); letter-spacing: 0.04em; }
+
+.integrity-stamp {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
 .layer.sealed {
   border-color: var(--brass-dim);
   background: linear-gradient(180deg, #1a1710 0%, var(--panel) 70%);

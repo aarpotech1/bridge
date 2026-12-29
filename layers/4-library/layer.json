@@ -3,6 +3,7 @@
   "id": "library",
   "title": "THE LIBRARY",
   "subtitle": "the owner's shelves",
+  "scope": "OWNER",
   "status": "built",
   "note": "Knowledge the owner loads, read without a key in Library Mode. Shelves stand in layers/4-library/shelves; the College Curriculum and Terry's math curriculum are loadable from the catalog."
 }

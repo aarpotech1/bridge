@@ -109,6 +109,54 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+// Revision 2: the core is only frozen if something checks it. The birth
+// record holds the SHA-256 of every core file; every start verifies them.
+function readSeal(record) {
+  const seal = {};
+  record.split("\n").forEach((line) => {
+    const match = line.match(/^\s*(layers\/1-core\/[^\s]+)\s+\.*\s*([a-f0-9]{64})\s*$/);
+    if (match) seal[match[1]] = match[2];
+  });
+  return seal;
+}
+
+function checkIntegrity() {
+  let record;
+  try {
+    record = fs.readFileSync(path.join(ROOT, "BIRTH-RECORD.txt"), "utf8");
+  } catch (err) {
+    return { verdict: "no-record", sealed: false, core: [] };
+  }
+
+  if (record.includes("__SEAL_PENDING__")) {
+    return { verdict: "unsealed", sealed: false, core: [] };
+  }
+
+  const seal = readSeal(record);
+  const core = CORE_FILES.map((rel) => {
+    const expected = seal[rel] || null;
+    let actual = null;
+    try {
+      actual = sha256(path.join(ROOT, rel));
+    } catch (err) {
+      actual = null;
+    }
+    let verdict;
+    if (!expected) verdict = "unsealed";
+    else if (!actual) verdict = "missing";
+    else if (actual === expected) verdict = "intact";
+    else verdict = "altered";
+    return { path: rel, expected: expected, actual: actual, verdict: verdict };
+  });
+
+  return {
+    verdict: core.every((entry) => entry.verdict === "intact") ? "intact" : "altered",
+    sealed: true,
+    checkedAt: new Date().toISOString(),
+    core: core
+  };
+}
+
 // The Library's shelf routes: /api/library and under /api/library/shelves.
 async function handleLibrary(req, res, pathname) {
   const parts = pathname.split("/").filter(Boolean);
@@ -154,6 +202,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname.startsWith("/api/")) {
+    if (pathname === "/api/integrity" && req.method === "GET") {
+      return sendJson(res, 200, checkIntegrity());
+    }
     try {
       return await handleLibrary(req, res, pathname);
     } catch (err) {
@@ -179,5 +230,7 @@ const server = http.createServer(async (req, res) => {
 
 sealBirthRecord();
 server.listen(PORT, HOST, () => {
+  const integrity = checkIntegrity();
   console.log("ROGER stands at http://localhost:" + PORT);
+  console.log("Core integrity: " + integrity.verdict + " (revision 2, checked at boot)");
 });

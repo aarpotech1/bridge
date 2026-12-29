@@ -43,6 +43,7 @@ function renderLayer(layer) {
 
   const body = el("div", "body");
   const title = el("h3", "title", layer.title);
+  if (layer.scope) title.appendChild(el("span", "scope scope-" + String(layer.scope).toLowerCase(), layer.scope));
   const pill = el("span", "pill", layer.status || "standing");
   title.appendChild(pill);
   body.appendChild(title);
@@ -454,3 +455,61 @@ async function initLibrary() {
 }
 
 initLibrary();
+
+// -------------------------------------------------- the foundation (rev 2)
+// The core's fingerprints are checked by the server on every start. This
+// page shows the verdict as it is; with no server behind it, it says the
+// check runs at home.
+
+const integrityEl = document.getElementById("integrity");
+
+const INTEGRITY_WORDS = {
+  intact: "The core is intact: the SHA-256 of every core file matches the birth record's seal.",
+  altered: "The core has been altered: a core file no longer matches the seal.",
+  unsealed: "The birth record is not sealed yet. The seal is written on the server's first start at home.",
+  "no-record": "No birth record stands here."
+};
+
+async function loadIntegrity() {
+  integrityEl.textContent = "";
+
+  let data;
+  try {
+    data = await api("/api/integrity");
+  } catch (err) {
+    integrityEl.appendChild(
+      el(
+        "p",
+        "integrity-note",
+        "No server stands behind this page: the core's fingerprints are checked when Roger starts at home."
+      )
+    );
+    return;
+  }
+
+  integrityEl.appendChild(
+    el(
+      "p",
+      "integrity-verdict integrity-" + data.verdict,
+      INTEGRITY_WORDS[data.verdict] || "Integrity: " + data.verdict
+    )
+  );
+
+  if (data.sealed && Array.isArray(data.core) && data.core.length) {
+    const list = el("ul", "integrity-list");
+    for (const entry of data.core) {
+      const row = el("li", "integrity-row integrity-" + entry.verdict);
+      row.appendChild(el("span", "integrity-path", entry.path));
+      row.appendChild(el("span", "integrity-word", entry.verdict));
+      if (entry.actual) row.appendChild(el("span", "integrity-hash", entry.actual.slice(0, 16) + "…"));
+      list.appendChild(row);
+    }
+    integrityEl.appendChild(list);
+  }
+
+  if (data.checkedAt) {
+    integrityEl.appendChild(el("p", "integrity-stamp", "Checked at boot: " + data.checkedAt));
+  }
+}
+
+loadIntegrity();

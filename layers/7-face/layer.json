@@ -3,6 +3,7 @@
   "id": "face",
   "title": "THE FACE",
   "subtitle": "designable",
+  "scope": "OWNER",
   "status": "standing",
   "note": "Name (owner-given), avatar, voice on the Box road, manner of speech within the laws. The master ON/OFF switch sits on the face; OFF stays a real OFF."
 }
