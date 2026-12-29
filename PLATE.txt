@@ -21,3 +21,6 @@ AARPOTECH · HOUSE PLATE
 FCC NOTICE — RECEIVE-ONLY SOFTWARE. Acknowledgment law applies:
 the Grok type and the FluidMilk type are named as its kinds and
 thanked. Platforms and languages: see CREDITS.
+
+   Renamed BRIDGE — Dec 29, 2026, by the Captain's word
+   (born Roger; the bridge between the Big Three)

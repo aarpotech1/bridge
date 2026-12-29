@@ -1,4 +1,4 @@
-# ROGER
+# BRIDGE
 
 **THE MERGE — a Grok-type mind with FluidMilk hands.**
 Designed by Sunny for the Captain (revision 1, Dec 29, 2026), redesigned by

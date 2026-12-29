@@ -62,3 +62,10 @@ KNOWLEDGE
 STATE
   core FROZEN at birth
   fingerprints ..... see BIRTH-RECORD.txt SEAL
+
+RENAME — appended Dec 29, 2026 (records are appended, never rewritten)
+  Born ROGER (the build's name). Renamed BRIDGE by Sunny at the
+  Captain's word: the bridge between the Big Three — FluidMilk,
+  Grok, Muse AI — and the captain's own bridge, where command
+  and communication meet. The sealed CORE keeps its birth
+  papers; the FACE carries the new name.

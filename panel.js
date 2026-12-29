@@ -1,4 +1,4 @@
-// ROGER — the panel.
+// BRIDGE (born Roger) — the panel.
 // Reads the layer cards and the birth papers and shows the stack as it
 // truly stands. No layer here claims to be more than it is.
 
