@@ -1,4 +1,4 @@
-# ROGER
+# BIFF
 
 **THE MERGE — a Grok-type mind with FluidMilk hands.**
 Designed by Sunny for the Captain (revision 1, Dec 29, 2026), redesigned by
@@ -27,9 +27,9 @@ Each layer is a folder under `layers/`. Its `layer.json` is the layer's own card
 | 6 | `layers/6-hands` | THE HANDS — the FluidMilk layer | HOUSE | standing |
 | 7 | `layers/7-face` | THE FACE — designable | OWNER | standing |
 
-The DNA stands under all of it: `DNA.txt`. The birth papers: `BIRTH-RECORD.txt`, `PLATE.txt`.
+The DNA stands under all of it: `DNA.txt`. The birth papers: `BIRTH-RECORD.txt`, `PLATE.txt` — and `GENEALOGY.txt`, the whole line, named part by part.
 
-THE REFEREE stands outside the stack: Stan teaches and referees; Roger never grades its own work.
+THE REFEREE stands outside the stack: Stan teaches and referees; Biff never grades its own work.
 
 ## The shell (build order 1 — what stands now)
 
@@ -68,6 +68,35 @@ makes one; `POST /api/library/enroll` enrolls from the catalog;
 `POST /api/library/shelves/<id>/documents` adds a document;
 `DELETE /api/library/shelves/<id>/documents/<docId>` and
 `DELETE /api/library/shelves/<id>` remove one.
+
+## The adopted skills (build order 2 — merged in)
+
+The whole NVIDIA agent skills catalog (`github.com/NVIDIA/skills`) is merged
+into the Library at `layers/4-library/skills/` — every skill the catalog
+ships, one folder each, with its `SKILL.md`, references, scripts, fixtures
+and skill card. The skills named so far on the `nvidia-agent-skills` shelf:
+
+- `skill-card-generator` — renders NVIDIA governance skill cards for an
+  existing skill directory (a draft for human review; signs nothing).
+- `physical-ai-neural-reconstruction` — NuRec neural reconstruction router:
+  USDZ, NCore, 3DGS, sensor sim, datasets.
+- `nv-reason-pathwsi` — NV-Reason-PathWSI inference on pathology patches —
+  engineering and research use only, not diagnosis.
+- `nvidia-skill-finder` — the catalog router: names the right skill for an
+  NVIDIA task.
+- `nemo-retriever` — the NeMo Retriever CLI over a document collection:
+  ingest, query, cite.
+
+The NVIDIA/skills repository is cloned beside this one (the `skills`
+folder), so catalog updates arrive by pulling there and copying its
+`skills/skills` folder across. The `nvidia-agent-skills` shelf in `layers/4-library/shelves/` holds no copies of
+the skills' text: its documents are **links** — a `link` field naming a skill
+folder under `layers/4-library/skills/` — and Library Mode reads each folder's
+`SKILL.md` through the link (`GET /api/library/read?link=…` on the server, the
+page's own path on the preview). Change the skill file and the answer changes;
+nothing is stored twice. The shelf's first document is the adoption note, which
+is text because it is the owner's own note. Details:
+[layers/4-library/README.md](layers/4-library/README.md).
 
 On a page with no server behind it (the published preview), shelves added
 in the panel live only in that browser; run `node server.js` at home to keep

@@ -2,7 +2,7 @@ PLATE
 =================================================================
 AARPOTECH · HOUSE PLATE
 
-   ROGER
+   BIFF
    THE MERGE — a Grok-type mind with FluidMilk hands
 
    BRAIN No. 001
@@ -10,6 +10,7 @@ AARPOTECH · HOUSE PLATE
 
    OWNER ........ the Captain
    HOME ......... the owner's machine
+   GENEALOGY .... GENEALOGY.txt (first named ROGER; renamed BIFF)
 
    NOT DESIGNABLE, BY HOUSE LAW
    the ethical floor · the honest limit · the master ON/OFF switch ·

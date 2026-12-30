@@ -1,4 +1,4 @@
-// ROGER — Library Mode: passages and search over the owner's shelves.
+// BIFF — Library Mode: passages and search over the owner's shelves.
 // No key, no network, no model: everything here runs on what stands on
 // the shelves, and says so plainly when they hold nothing.
 
@@ -20,6 +20,14 @@
     });
 
   var MAX_PASSAGE = 700;
+
+  // A skill's SKILL.md opens with YAML front matter and headings; neither
+  // is the prose an answer should rest on.
+  function stripMarkup(text) {
+    return String(text || "")
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "")
+      .replace(/^#{1,6}\s+/gm, "");
+  }
 
   function tokenize(text) {
     var words = String(text || "").toLowerCase().match(/[a-z0-9]+/g) || [];
@@ -62,7 +70,7 @@
   // A passage is a paragraph, or a long paragraph cut at sentences.
   function passages(text) {
     var out = [];
-    String(text || "")
+    stripMarkup(text)
       .split(/\n\s*\n/)
       .forEach(function (block) {
         var clean = block.replace(/\s+/g, " ").trim();
@@ -79,30 +87,78 @@
     return out;
   }
 
-  function buildIndex(shelves) {
+  function countTokens(text) {
+    var counts = {};
+    tokenize(text).forEach(function (token) {
+      counts[token] = (counts[token] || 0) + 1;
+    });
+    return counts;
+  }
+
+  // A shelf's documents are either text or links to text that stands
+  // somewhere else — a skill folder's SKILL.md, for one. The link is
+  // followed by `loader`, and the index holds what was read through it:
+  // no text is copied into the shelf.
+  function buildIndex(shelves, loader) {
     var items = [];
+    var missing = [];
+    var linked = 0;
+
     (shelves || []).forEach(function (shelf) {
       (shelf.documents || []).forEach(function (doc) {
-        passages(doc.text).forEach(function (text, i) {
-          var counts = {};
-          var tokens = tokenize(text);
-          tokens.forEach(function (token) {
-            counts[token] = (counts[token] || 0) + 1;
+        if (doc.link) {
+          linked++;
+          var text = null;
+          if (typeof loader === "function") {
+            try {
+              text = loader(doc.link);
+            } catch (err) {
+              text = null;
+            }
+          }
+          if (!text) {
+            missing.push({
+              shelfId: shelf.id,
+              shelfTitle: shelf.title,
+              docId: doc.id,
+              docTitle: doc.title,
+              link: doc.link
+            });
+            return;
+          }
+          passages(text).forEach(function (chunk, i) {
+            var tokens = tokenize(chunk);
+            items.push({
+              shelfId: shelf.id,
+              shelfTitle: shelf.title,
+              docId: doc.id,
+              docTitle: doc.title,
+              link: doc.link,
+              number: i + 1,
+              text: chunk,
+              counts: countTokens(chunk),
+              length: tokens.length
+            });
           });
+          return;
+        }
+
+        passages(doc.text).forEach(function (chunk, i) {
+          var tokens = tokenize(chunk);
           items.push({
             shelfId: shelf.id,
             shelfTitle: shelf.title,
             docId: doc.id,
             docTitle: doc.title,
             number: i + 1,
-            text: text,
-            counts: counts,
+            text: chunk,
+            counts: countTokens(chunk),
             length: tokens.length
           });
         });
       });
     });
-    return { passages: items };
+    return { passages: items, missing: missing, linked: linked };
   }
 
   // Words of the question that weigh; a passage answers only when it holds
@@ -153,7 +209,7 @@
     return result;
   }
 
-  global.RogerLibrary = {
+  global.BiffLibrary = {
     tokenize: tokenize,
     passages: passages,
     buildIndex: buildIndex,

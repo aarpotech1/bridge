@@ -5,7 +5,7 @@ Redesign by Richard for the Captain — AARPOTECH.
 
 Revision 1 was Sunny's, dated Dec 29, 2026, drawn unnamed and kept as drawn in
 [design/revision-1.md](design/revision-1.md). The name has since been given:
-**ROGER** — BRAIN No. 001, HEART No. 001 of its own line. Where this revision and the
+**BIFF** — BRAIN No. 001, HEART No. 001 of its own line. Where this revision and the
 first differ, this one stands.
 
 ---
@@ -49,7 +49,7 @@ nothing in the design makes true.
 
 ## 2. The pass — the spine
 
-A **pass** is one exchange with Roger: a question, an answer, a build brief, a build.
+A **pass** is one exchange with Biff: a question, an answer, a build brief, a build.
 Every pass passes through the same seven stations, in the same order, and leaves a
 **pass record** in the Ledger.
 
@@ -103,8 +103,8 @@ The fault the first draught fought against is answered here, plainly:
 
 What follows:
 
-- Changing provider, or running with no key at all, does not change who Roger is. With
-  no key the record says **NONE** and Roger answers from the shelves alone — the merge
+- Changing provider, or running with no key at all, does not change who Biff is. With
+  no key the record says **NONE** and Biff answers from the shelves alone — the merge
   with the reasoner absent, not broken.
 - "Not a chatbot skin over a rented mind" is now a fact about the parts: the skin is not
   what thinks, and the self is not rented.
@@ -204,7 +204,7 @@ nothing may take it away.
 - The birth record carries the SHA-256 of every core file, alongside the bot's numbers.
 - The server checks them on **every start** and reports the verdict on the panel:
   **intact**, **altered**, or **unsealed**.
-- An altered core does not lock the owner out of the panel. It stops Roger from claiming
+- An altered core does not lock the owner out of the panel. It stops Biff from claiming
   to be intact, which is the honest limit applied to the bot itself.
 - The seal is written once, on the first start in the owner's home. Before that the
   record reads unsealed, and says so.
@@ -229,14 +229,16 @@ nothing may take it away.
   fail-closed gates, the tombstone, the promotion rule, the bundle's fingerprints.
 - So the numbers can be reproduced by anyone holding the folder. Stan sits as referee and
   signs the report; the report is fingerprinted and shown on the panel.
-- Roger never grades his own work.
+- Biff never grades his own work.
 
 ---
 
 ## 11. What the Captain still holds
 
-The name is given: **ROGER**. Still his alone: the verbatim text of Article XVIII, and
-whether Roger is sold or kept house-only.
+The name stands: **BIFF** — first given as ROGER, renamed by the owner's
+word; the papers keep the rename as a tombstone, not an erasure. Still the
+Captain's alone: the verbatim text of Article XVIII, and whether Biff is
+sold or kept house-only.
 
 ---
 

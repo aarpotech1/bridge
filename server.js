@@ -1,4 +1,4 @@
-// ROGER — the server on the owner's machine.
+// BIFF — the server on the owner's machine.
 // Serves the panel and its papers. On its first run it seals the birth
 // record: SHA-256 of the frozen core, written in as the fingerprints.
 
@@ -157,8 +157,21 @@ function checkIntegrity() {
   };
 }
 
+// A shelf document that is a link points inside the Library folder. The
+// route reads it for Library Mode; nothing outside layers/4-library/ is
+// reachable through a link, and no text is copied into the shelf.
+const LIBRARY_DIR = path.join(ROOT, "layers", "4-library");
+
+function linkFilePath(link) {
+  const clean = String(link || "").trim();
+  if (!clean || clean.startsWith("/") || clean.includes("\\")) return null;
+  const full = path.normalize(path.join(LIBRARY_DIR, clean));
+  if (full !== LIBRARY_DIR && !full.startsWith(LIBRARY_DIR + path.sep)) return null;
+  return full;
+}
+
 // The Library's shelf routes: /api/library and under /api/library/shelves.
-async function handleLibrary(req, res, pathname) {
+async function handleLibrary(req, res, pathname, url) {
   const parts = pathname.split("/").filter(Boolean);
   // parts: ["api", "library", ...]
 
@@ -190,13 +203,27 @@ async function handleLibrary(req, res, pathname) {
     return sendJson(res, 200, { shelves: library.removeDocument(parts[3], parts[5]) });
   }
 
+  if (parts[2] === "read" && parts.length === 3 && req.method === "GET") {
+    const link = url.searchParams.get("link");
+    const full = linkFilePath(link);
+    if (!full) return sendJson(res, 400, { error: "That is not a link inside the Library." });
+    try {
+      const text = fs.readFileSync(full, "utf8");
+      return sendJson(res, 200, { link: link, text: text });
+    } catch (err) {
+      return sendJson(res, 404, { error: "The link leads nowhere: " + link });
+    }
+  }
+
   return sendJson(res, 404, { error: "No such shelf route." });
 }
 
 const server = http.createServer(async (req, res) => {
   let pathname;
+  let url;
   try {
-    pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    url = new URL(req.url, "http://localhost");
+    pathname = decodeURIComponent(url.pathname);
   } catch (err) {
     return send(res, 400, "text/plain; charset=utf-8", "Bad request\n");
   }
@@ -206,7 +233,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, checkIntegrity());
     }
     try {
-      return await handleLibrary(req, res, pathname);
+      return await handleLibrary(req, res, pathname, url);
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
     }
@@ -231,6 +258,6 @@ const server = http.createServer(async (req, res) => {
 sealBirthRecord();
 server.listen(PORT, HOST, () => {
   const integrity = checkIntegrity();
-  console.log("ROGER stands at http://localhost:" + PORT);
+  console.log("BIFF stands at http://localhost:" + PORT);
   console.log("Core integrity: " + integrity.verdict + " (revision 2, checked at boot)");
 });

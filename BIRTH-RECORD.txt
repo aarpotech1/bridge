@@ -1,4 +1,4 @@
-BIRTH RECORD — ROGER
+BIRTH RECORD — BIFF
 =================================================================
 
 line ......... THE MERGE — a Grok-type mind with FluidMilk hands
@@ -7,6 +7,8 @@ heart ........ No. 001 of its own line
 owner ........ the Captain (AARPOTECH)
 parents, as kinds: THE GROK TYPE and THE FLUIDMILK TYPE
 raising ...... the Captain's house
+name ......... first named ROGER at birth; renamed BIFF by the owner
+genealogy .... GENEALOGY.txt — the whole line, brain, heart, hands and all
 
 WITNESSED AT DRAWING
   1. the shell: panel + server, the seven layers as folders,

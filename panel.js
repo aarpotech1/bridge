@@ -1,4 +1,4 @@
-// ROGER — the panel.
+// BIFF — the panel.
 // Reads the layer cards and the birth papers and shows the stack as it
 // truly stands. No layer here claims to be more than it is.
 
@@ -16,6 +16,7 @@ const PAPERS = [
   { id: "dna", label: "DNA.txt", path: "DNA.txt" },
   { id: "birth", label: "Birth Record", path: "BIRTH-RECORD.txt" },
   { id: "plate", label: "Plate", path: "PLATE.txt" },
+  { id: "genealogy", label: "Genealogy", path: "GENEALOGY.txt" },
   { id: "credits", label: "Credits", path: "CREDITS.txt" }
 ];
 
@@ -108,11 +109,11 @@ loadStack();
 buildTabs();
 
 // ------------------------------------------------------------ the Library
-// Layer 4: the owner's shelves, kept in Roger's own home (layers/4-library/
+// Layer 4: the owner's shelves, kept in Biff's own home (layers/4-library/
 // shelves, written by the server). Where no server stands behind the page,
 // the shelves kept here live only in this browser, and the panel says so.
 
-const LIB_KEY = "roger.library.v1";
+const LIB_KEY = "biff.library.v1";
 const CATALOG_PATH = "layers/4-library/catalog.json";
 
 const shelvesEl = document.getElementById("shelves");
@@ -273,8 +274,12 @@ function renderLibrary() {
     for (const doc of shelf.documents || []) {
       const li = el("li", "doc");
       li.appendChild(el("span", "doc-title", doc.title));
-      const chars = (doc.text || "").length;
-      li.appendChild(el("span", "doc-meta", chars.toLocaleString() + " chars"));
+      if (doc.link) {
+        li.appendChild(el("span", "doc-meta", "link → " + doc.link));
+      } else {
+        const chars = (doc.text || "").length;
+        li.appendChild(el("span", "doc-meta", chars.toLocaleString() + " chars"));
+      }
 
       const remove = el("button", "doc-remove", "Remove");
       remove.type = "button";
@@ -348,17 +353,60 @@ async function act(work) {
 
 // Library Mode: answers from the shelves alone, with the shelf and passage
 // each answer came from — or says plainly that the shelves hold nothing.
-function askShelves(question) {
+// A document that is a link is read through: by the server when it stands
+// behind the page, else by the page's own path from the Library folder.
+const LIBRARY_BASE = "layers/4-library/";
+
+const linkCache = {};
+
+async function readLink(link) {
+  if (Object.prototype.hasOwnProperty.call(linkCache, link)) return linkCache[link];
+
+  let text = null;
+  try {
+    const data = await api("/api/library/read?link=" + encodeURIComponent(link));
+    text = typeof data.text === "string" ? data.text : null;
+  } catch (err) {
+    if (err.message === "no-api") {
+      try {
+        text = await loadText(LIBRARY_BASE + link);
+      } catch (err2) {
+        text = null;
+      }
+    } else {
+      text = null;
+    }
+  }
+
+  linkCache[link] = text;
+  return text;
+}
+
+async function askShelves(question) {
   answerEl.textContent = "";
 
-  const index = RogerLibrary.buildIndex(shelves);
-  const result = RogerLibrary.search(index, question, 3);
+  const texts = {};
+  for (const shelf of shelves) {
+    for (const doc of shelf.documents || []) {
+      if (doc.link) texts[doc.link] = await readLink(doc.link);
+    }
+  }
+
+  const index = BiffLibrary.buildIndex(shelves, (link) => texts[link] || null);
+  const result = BiffLibrary.search(index, question, 3);
   const checked =
     result.passagesChecked +
     (result.passagesChecked === 1 ? " passage" : " passages") +
     " on " +
     shelves.length +
     (shelves.length === 1 ? " shelf" : " shelves");
+  const linkedNote = index.linked
+    ? index.linked +
+      (index.linked === 1 ? " link read" : " links read") +
+      (index.missing && index.missing.length
+        ? ", " + index.missing.length + " " + (index.missing.length === 1 ? "link" : "links") + " did not resolve"
+        : "")
+    : "";
 
   answerEl.appendChild(el("p", "answer-head", "Library Mode — from the shelves alone, no key"));
 
@@ -383,14 +431,31 @@ function askShelves(question) {
   for (const hit of result.hits) {
     const p = hit.passage;
     const block = el("blockquote", "answer-hit");
-    block.appendChild(
-      el("p", "answer-cite", "Shelf “" + p.shelfTitle + "” · “" + p.docTitle + "” · passage " + p.number)
-    );
+    const cite = "Shelf “" + p.shelfTitle + "” · “" + p.docTitle + "” · passage " + p.number;
+    block.appendChild(el("p", "answer-cite", p.link ? cite + " · " + p.link : cite));
     block.appendChild(el("p", "answer-passage", p.text));
     answerEl.appendChild(block);
   }
 
-  answerEl.appendChild(el("p", "answer-foot", "Answered from " + checked + "."));
+  if (index.missing && index.missing.length) {
+    const list = el("ul", "doc-list");
+    for (const entry of index.missing) {
+      const li = el("li", "doc");
+      li.appendChild(el("span", "doc-title", entry.docTitle));
+      li.appendChild(el("span", "doc-meta", "did not resolve: " + entry.link));
+      list.appendChild(li);
+    }
+    answerEl.appendChild(el("p", "answer-foot", "Links the shelves could not read through:"));
+    answerEl.appendChild(list);
+  }
+
+  answerEl.appendChild(
+    el(
+      "p",
+      "answer-foot",
+      "Answered from " + checked + (linkedNote ? " (" + linkedNote + ")." : ".")
+    )
+  );
 }
 
 function wireLibraryForms() {
@@ -481,7 +546,7 @@ async function loadIntegrity() {
       el(
         "p",
         "integrity-note",
-        "No server stands behind this page: the core's fingerprints are checked when Roger starts at home."
+        "No server stands behind this page: the core's fingerprints are checked when Biff starts at home."
       )
     );
     return;

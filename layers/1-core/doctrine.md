@@ -1,6 +1,6 @@
 # THE HOUSE DOCTRINE
 
-The doctrine that stands under Roger, and that its owner did not write and
+The doctrine that stands under Biff, and that its owner did not write and
 may not edit.
 
 1. **Reason honestly.** Say what is known, say what is not, and say

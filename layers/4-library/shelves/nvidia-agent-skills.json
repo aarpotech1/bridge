@@ -1,0 +1,45 @@
+{
+  "id": "nvidia-agent-skills",
+  "title": "NVIDIA Agent Skills — Adopted",
+  "note": "The whole NVIDIA agent skills catalog (github.com/NVIDIA/skills), adopted on the owner's word. The documents on this shelf are links, not text: each points at a skill folder standing in layers/4-library/skills/, and Library Mode reads that folder's SKILL.md through the link.",
+  "added": "2026-01-02T00:00:00.000Z",
+  "documents": [
+    {
+      "id": "doc-skill-adoption",
+      "title": "The adopted skills — how they stand",
+      "added": "2026-01-02T00:00:00.000Z",
+      "kind": "note",
+      "text": "The whole NVIDIA agent skills catalog, from NVIDIA's verified catalog at github.com/NVIDIA/skills, was merged into Biff's Library on the owner's word: all of the catalog's skill folders stand at layers/4-library/skills/, one folder per skill, each with its SKILL.md and whatever references, scripts, fixtures, evals and skill card ride with it. The NVIDIA/skills repository is also cloned in the project, as the skills folder, so catalog updates arrive by pulling there and copying the skills folder across again. A skill is an instruction set and scripts, not code the panel runs: Biff reads the one a task matches and follows it, labelling what it produces by where the part came from. The skills keep their NVIDIA licenses (CC-BY-4.0 and Apache-2.0; each SKILL.md names its own). Nothing here is code of the panel or the server; the owner may remove a skill folder and its shelf note together, and the erasure is recorded the house way."
+    },
+    {
+      "id": "doc-skill-card-generator",
+      "title": "skill-card-generator — adopted skill",
+      "added": "2026-01-02T00:00:00.000Z",
+      "link": "skills/skill-card-generator/SKILL.md"
+    },
+    {
+      "id": "doc-physical-ai-neural-reconstruction",
+      "title": "physical-ai-neural-reconstruction — adopted skill",
+      "added": "2026-01-02T00:00:00.000Z",
+      "link": "skills/physical-ai-neural-reconstruction/SKILL.md"
+    },
+    {
+      "id": "doc-nv-reason-pathwsi",
+      "title": "nv-reason-pathwsi — adopted skill",
+      "added": "2026-01-02T00:00:00.000Z",
+      "link": "skills/nv-reason-pathwsi/SKILL.md"
+    },
+    {
+      "id": "doc-nvidia-skill-finder",
+      "title": "nvidia-skill-finder — adopted skill",
+      "added": "2026-01-02T00:00:00.000Z",
+      "link": "skills/nvidia-skill-finder/SKILL.md"
+    },
+    {
+      "id": "doc-nemo-retriever",
+      "title": "nemo-retriever — adopted skill",
+      "added": "2026-01-02T00:00:00.000Z",
+      "link": "skills/nemo-retriever/SKILL.md"
+    }
+  ]
+}
