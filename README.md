@@ -1,4 +1,4 @@
-# BIFF
+# BRIDGE
 
 **THE MERGE — a Grok-type mind with FluidMilk hands.**
 Designed by Sunny for the Captain (revision 1, Dec 29, 2026), redesigned by
@@ -29,7 +29,7 @@ Each layer is a folder under `layers/`. Its `layer.json` is the layer's own card
 
 The DNA stands under all of it: `DNA.txt`. The birth papers: `BIRTH-RECORD.txt`, `PLATE.txt` — and `GENEALOGY.txt`, the whole line, named part by part.
 
-THE REFEREE stands outside the stack: Stan teaches and referees; Biff never grades its own work.
+THE REFEREE stands outside the stack: Stan teaches and referees; Bridge never grades its own work.
 
 ## The shell (build order 1 — what stands now)
 

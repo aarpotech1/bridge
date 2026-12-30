@@ -1,4 +1,4 @@
-// BIFF — Library Mode: passages and search over the owner's shelves.
+// BRIDGE — Library Mode: passages and search over the owner's shelves.
 // No key, no network, no model: everything here runs on what stands on
 // the shelves, and says so plainly when they hold nothing.
 
@@ -209,7 +209,7 @@
     return result;
   }
 
-  global.BiffLibrary = {
+  global.BridgeLibrary = {
     tokenize: tokenize,
     passages: passages,
     buildIndex: buildIndex,

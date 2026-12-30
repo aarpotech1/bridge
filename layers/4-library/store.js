@@ -1,4 +1,4 @@
-// BIFF — the Library's shelves, kept in the project's own folder.
+// BRIDGE — the Library's shelves, kept in the project's own folder.
 // One JSON file per shelf under layers/4-library/shelves/, readable by
 // the owner, with the documents that stand on it.
 

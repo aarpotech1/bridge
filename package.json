@@ -1,8 +1,8 @@
 {
-  "name": "biff",
+  "name": "bridge",
   "version": "0.1.0",
   "private": true,
-  "description": "BIFF — THE MERGE: a Grok-type mind with FluidMilk hands",
+  "description": "BRIDGE (born Roger) — THE MERGE: a Grok-type mind with FluidMilk hands",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

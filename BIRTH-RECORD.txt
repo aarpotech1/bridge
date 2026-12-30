@@ -1,4 +1,4 @@
-BIRTH RECORD — BIFF
+BIRTH RECORD — BRIDGE
 =================================================================
 
 line ......... THE MERGE — a Grok-type mind with FluidMilk hands
@@ -7,7 +7,7 @@ heart ........ No. 001 of its own line
 owner ........ the Captain (AARPOTECH)
 parents, as kinds: THE GROK TYPE and THE FLUIDMILK TYPE
 raising ...... the Captain's house
-name ......... first named ROGER at birth; renamed BIFF by the owner
+name ......... first named ROGER at birth; renamed BRIDGE by the owner
 genealogy .... GENEALOGY.txt — the whole line, brain, heart, hands and all
 
 WITNESSED AT DRAWING
@@ -22,11 +22,11 @@ WITNESSED AT DRAWING
   8. the Bench ................................................. not yet called
 
 SEAL — SHA-256 OF THE CORE, FROZEN AT BIRTH
-  layers/1-core/layer.json ............ __SEAL_PENDING__
-  layers/1-core/doctrine.md ........... __SEAL_PENDING__
-  layers/1-core/seed.md ............... __SEAL_PENDING__
+  layers/1-core/layer.json ............ 3e580c05e7c44e10248561658ea43fe1d62bed675877e21e8e721a55e54da61c
+  layers/1-core/doctrine.md ........... 2147916180972631fe2e2effe9991d7c1973e21a8699bd7cb9ad8c4959ec7ee6
+  layers/1-core/seed.md ............... a5c47ba78af83682eb56a96d9b349020f9a433133b0788a0e3b28ed9008db390
 
-  sealed at: __SEAL_PENDING__
+  sealed at: 2026-12-29T21:32:24.137Z
 
   The seal is written by the server on its first run in the owner's
   home (node server.js). After it is written the core is frozen: the

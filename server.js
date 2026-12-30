@@ -1,4 +1,4 @@
-// BIFF — the server on the owner's machine.
+// BRIDGE — the server on the owner's machine.
 // Serves the panel and its papers. On its first run it seals the birth
 // record: SHA-256 of the frozen core, written in as the fingerprints.
 
@@ -258,6 +258,6 @@ const server = http.createServer(async (req, res) => {
 sealBirthRecord();
 server.listen(PORT, HOST, () => {
   const integrity = checkIntegrity();
-  console.log("BIFF stands at http://localhost:" + PORT);
+  console.log("BRIDGE stands at http://localhost:" + PORT);
   console.log("Core integrity: " + integrity.verdict + " (revision 2, checked at boot)");
 });

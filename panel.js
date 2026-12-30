@@ -1,4 +1,4 @@
-// BIFF — the panel.
+// BRIDGE (born Roger) — the panel.
 // Reads the layer cards and the birth papers and shows the stack as it
 // truly stands. No layer here claims to be more than it is.
 
@@ -109,11 +109,11 @@ loadStack();
 buildTabs();
 
 // ------------------------------------------------------------ the Library
-// Layer 4: the owner's shelves, kept in Biff's own home (layers/4-library/
+// Layer 4: the owner's shelves, kept in Bridge's own home (layers/4-library/
 // shelves, written by the server). Where no server stands behind the page,
 // the shelves kept here live only in this browser, and the panel says so.
 
-const LIB_KEY = "biff.library.v1";
+const LIB_KEY = "bridge.library.v1";
 const CATALOG_PATH = "layers/4-library/catalog.json";
 
 const shelvesEl = document.getElementById("shelves");
@@ -392,8 +392,8 @@ async function askShelves(question) {
     }
   }
 
-  const index = BiffLibrary.buildIndex(shelves, (link) => texts[link] || null);
-  const result = BiffLibrary.search(index, question, 3);
+  const index = BridgeLibrary.buildIndex(shelves, (link) => texts[link] || null);
+  const result = BridgeLibrary.search(index, question, 3);
   const checked =
     result.passagesChecked +
     (result.passagesChecked === 1 ? " passage" : " passages") +
@@ -546,7 +546,7 @@ async function loadIntegrity() {
       el(
         "p",
         "integrity-note",
-        "No server stands behind this page: the core's fingerprints are checked when Biff starts at home."
+        "No server stands behind this page: the core's fingerprints are checked when Bridge starts at home."
       )
     );
     return;

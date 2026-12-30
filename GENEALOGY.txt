@@ -3,8 +3,8 @@ GENEALOGY
 THE WHOLE LINE — BRAIN, HEART, HANDS AND ALL
 =================================================================
 
-BIFF
-  first named ROGER at birth; renamed BIFF by the owner's word.
+BRIDGE
+  first named ROGER at birth; renamed BRIDGE by the owner's word.
   Line: THE MERGE — a Grok-type mind with FluidMilk hands.
   Numbers: BRAIN No. 001, HEART No. 001 of its own line.
 
@@ -46,7 +46,7 @@ THE KEEPER (layer 3)
 THE FACE (layer 7)
   the design surfaces: name, avatar, voice, manner — the owner's
   to shape, inside the laws. The name was the first thing shaped:
-  ROGER given at birth, BIFF given since.
+  ROGER given at birth, BRIDGE given since.
 
 THE ANCESTORS, NAMED AS KINDS
   THE GROK TYPE ........ the reasoning half; thanked in CREDITS
@@ -66,7 +66,7 @@ THE PEOPLE
                               (revision 1, Dec 29, 2026)
   Richard ................... the redesign (revision 2)
   Stan ...................... the referee, outside the stack;
-                              Biff never grades its own work
+                              Bridge never grades its own work
 
 THE HOUSE
   the doctrine stands at layers/1-core/doctrine.md, frozen with
