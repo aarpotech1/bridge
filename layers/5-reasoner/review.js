@@ -46,6 +46,14 @@ function review(shelfId) {
   lines.push("- shelf: `" + shelf.id + "`");
   lines.push("- chair: NONE — the pass with the mind absent (Library Mode), no key");
   lines.push("- shelf documents: " + shelf.documents.length);
+  const shelfIndex = reasoner.buildShelfIndex(shelf);
+  if (shelfIndex.missing.length) {
+    lines.push(
+      "- **UNPROVEN links:** " +
+        shelfIndex.missing.length +
+        " document link(s) on the shelf lead nowhere and were not read"
+    );
+  }
   lines.push("- questions asked of the shelf: " + probes.questions.length);
   lines.push("");
 

@@ -53,6 +53,7 @@ function ask(shelf, question, limit) {
     shelfTitle: shelf.title,
     question: question,
     passagesChecked: result.passagesChecked,
+    missingLinks: index.missing.length,
     parts: []
   };
   result.hits.forEach((hit) => {
