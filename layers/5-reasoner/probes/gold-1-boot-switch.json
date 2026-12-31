@@ -41,6 +41,26 @@
       "id": "unproven",
       "question": "is a board built or bench-tested, and what is a target",
       "expect": "concept design"
+    },
+    {
+      "id": "master-off",
+      "question": "what does the master switch do with the gate-bias rail",
+      "expect": "real OFF"
+    },
+    {
+      "id": "fault-codes",
+      "question": "what are the fault codes 1 to 6",
+      "expect": "SEL_NOT_ONEHOT"
+    },
+    {
+      "id": "boot-ledger",
+      "question": "what does the boot ledger record and when",
+      "expect": "no record, no boot"
+    },
+    {
+      "id": "proven-labelled",
+      "question": "which rules are proven and which are unproven targets",
+      "expect": "PROVEN"
     }
   ]
 }
