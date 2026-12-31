@@ -102,6 +102,25 @@ On a page with no server behind it (the published preview), shelves added
 in the panel live only in that browser; run `node server.js` at home to keep
 them in `layers/4-library/shelves/`.
 
+## The Reasoner — the review pass (build order 3, no key)
+
+`layers/5-reasoner/reasoner.js` is the chair: one pass that answers from the
+shelves alone (Library Mode) when no mind is connected — the pass record says
+provider **NONE** — labelling every part **SHELF** with its shelf, document
+and passage, and **UNPROVEN** with what would prove it when no passage
+answers. `layers/5-reasoner/review.js` asks a shelf's checklist from
+`layers/5-reasoner/probes/` and prints a labelled report; it exits non-zero
+when any question comes back UNPROVEN. The first probe sheet is
+`gold-1-boot-switch`, the GOLD 1 boot-switch shelf:
+
+```
+node layers/5-reasoner/review.js gold-1-boot-switch [--write]
+```
+
+`--write` also stamps the report into the ledger notes
+(`layers/3-ledger/notes/gold-1-boot-switch-review.md`). The server answers
+the same pass at `GET /api/reasoner/review?shelf=gold-1-boot-switch`.
+
 ## Build order
 
 1. ~~The shell: panel + server, seven layers as folders, DNA.txt / BIRTH-RECORD.txt / PLATE.txt at birth.~~ — drawn

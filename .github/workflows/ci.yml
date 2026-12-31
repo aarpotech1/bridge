@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check the files Node loads
+        run: |
+          node --check server.js
+          node --check layers/5-reasoner/reasoner.js
+          node --check layers/5-reasoner/review.js
+
+      - name: Roger's review of the GOLD 1 boot-switch shelf
+        run: node layers/5-reasoner/review.js gold-1-boot-switch

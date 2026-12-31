@@ -1,0 +1,15 @@
+{
+  "id": "gold-1-boot-switch",
+  "title": "GOLD 1 — The Boot-Switch Board",
+  "note": "AARPOTECH's GOLD 1 boot-switch board, put on the shelf for the Captain to ask Roger about: three CPU seats on one selector (TITAN 5 prototype, AMD AM5, Intel Pentium), one CPU live at a time by hardware interlock, the BIOS picking the CPU and the operating system at boot. Source repository: aarpotech1/gold-1-improved, files DESIGN.txt and docs/boot-switch-schematic.md (Sheet BS-1).",
+  "added": "2026-12-30T00:00:00.000Z",
+  "documents": [
+    {
+      "id": "doc-gold-1-boot-switch",
+      "title": "GOLD 1 boot switch — Sheet BS-1 (concept)",
+      "added": "2026-12-30T00:00:00.000Z",
+      "kind": "note",
+      "text": "GOLD 1 — THE BOOT-SWITCH BOARD (AARPOTECH, Captain Rick). One motherboard carries three CPU seats, all on one boot selector: TITAN 5 (the prototype, the house SoP), an AMD AM5 module, and an Intel Pentium-class module. The selector SW1 on Sheet BS-1 is a 3-position, break-before-make rotary switch; its three contacts SEL_T5, SEL_AMD and SEL_INTEL are one-hot with 10k pull-downs ahead of the CPLD U1 on the +3V3SB standby rail. Only one CPU can be awake at a time, enforced by hardware, not by software promise: one-hot select; break-before-make (the old seat is power-gated OFF and its power-good reads 0 before the new seat is powered); a power-good interlock (the CPLD releases a seat's reset only when it is the one powered seat); and the switch is locked while the board runs, so a CPU change is a power-down, flip and boot — never a hot swap. Installed is what runs: the CPLD reads each seat's presence strap before offering a selection, an empty seat is skipped and never selected, a seat with no CPU installed cannot be chosen, and if TITAN 5 is not installed the default seat is the first installed seat found. A two-contact (two-hot) selector or no-contact selection is a fail-closed fault: every seat stays dark until PS_ON is cycled. The BIOS in the same screen picks WHICH CPU and WHICH OS on it: BIOS_SEL[2:0] tells the BIOS the one awake seat, SEAT_PRESENT_OUT[2:0] names the installed seats, and the OS menu offers only the OSes installed for that seat, each on its own isolated system volume, remembering the last OS per seat. Cooling follows the seat by COOL_SEL: 00 = TITAN 5 CV-TH-1.0 (HYBRID 650 W, LIQUID_ONLY 600 W, AIR_ONLY 350 W, SURVIVAL 150 W), 01 = AMD, 10 = INTEL. Dark seats are isolated: bus switches on the shared BIOS, SMBus and GPIO lines, resets held low by 10k pull-downs, and open-drain PGOOD pulled up to +3V3SB. The interlock logic is modelled in Verilog (sim/gold1_boot_switch.v) and driven by a testbench covering boot of each seat, switch lock while running, CPU flip after power down, two-contact fault, no-selection fault, empty-seat refusal, one CPU installed and no CPU installed, with the one-hot invariant checked every clock. This is a concept design and paper schematic: nothing has been built or bench-tested and every value and delay is an engineering target."
+    }
+  ]
+}

@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const library = require("./layers/4-library/store");
+const reasonerReview = require("./layers/5-reasoner/review");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
@@ -231,6 +232,14 @@ const server = http.createServer(async (req, res) => {
   if (pathname.startsWith("/api/")) {
     if (pathname === "/api/integrity" && req.method === "GET") {
       return sendJson(res, 200, checkIntegrity());
+    }
+    if (pathname === "/api/reasoner/review" && req.method === "GET") {
+      const shelfId = url.searchParams.get("shelf") || "gold-1-boot-switch";
+      try {
+        return sendJson(res, 200, reasonerReview.review(shelfId));
+      } catch (err) {
+        return sendJson(res, 404, { error: err.message });
+      }
     }
     try {
       return await handleLibrary(req, res, pathname, url);

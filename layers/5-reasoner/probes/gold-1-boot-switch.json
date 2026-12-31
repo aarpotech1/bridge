@@ -1,0 +1,46 @@
+{
+  "shelf": "gold-1-boot-switch",
+  "note": "The review checklist for the GOLD 1 boot-switch shelf, asked of Roger's shelves alone (Library Mode, no key).",
+  "questions": [
+    {
+      "id": "one-hot",
+      "question": "what enforces that only one CPU can be awake at a time",
+      "expect": "one-hot"
+    },
+    {
+      "id": "fault",
+      "question": "what happens on a two-contact selection fault",
+      "expect": "fail-closed"
+    },
+    {
+      "id": "lock",
+      "question": "can the CPU change while the board runs",
+      "expect": "locked"
+    },
+    {
+      "id": "installed",
+      "question": "what happens when a seat has no CPU installed",
+      "expect": "Installed is what runs"
+    },
+    {
+      "id": "os",
+      "question": "how is the operating system picked at boot for a seat",
+      "expect": "OS menu"
+    },
+    {
+      "id": "cooling",
+      "question": "which cooling profile follows TITAN 5",
+      "expect": "650"
+    },
+    {
+      "id": "isolation",
+      "question": "how are dark seats kept from loading shared lines",
+      "expect": "isolated"
+    },
+    {
+      "id": "unproven",
+      "question": "is a board built or bench-tested, and what is a target",
+      "expect": "concept design"
+    }
+  ]
+}
